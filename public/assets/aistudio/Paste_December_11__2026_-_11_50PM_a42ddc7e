@@ -1,0 +1,267 @@
+================================================================================
+CAHIER DES CHARGES COMPLET — APPLICATION WEB STATIQUE
+TITRE : L'INDEX DE L'ARGENT MAGIQUE — Qui profite, et comment ?
+================================================================================
+
+1. CONCEPT VISUEL ET MISSION CENTRALE (ORIENTÉ 100 % NOMS -> HISTOIRES)
+--------------------------------------------------------------------------------
+Tu vas créer « L'Index de l'Argent Magique », une application web d'investigation et de transparence sur l'argent public et les grands mécanismes d'enrichissement ou de détournement en France, 100 % statique (navigateur uniquement).
+
+PARTI PRIS VISUEL ABSOLU :
+Dès l'ouverture de l'application, l'utilisateur arrive directement sur un **MUR DES NOMS** clair, percutant et immédiatement cliquable — pas sur un formulaire vide ni un tableau technique abstrait.
+Chaque carte met en avant UN NOM (une personne, une entreprise ou un fonds, un organisme public, ou une grande affaire de détournement/captation).
+
+Quand on clique sur un nom, une **FICHE HISTOIRE COMPLÈTE** s'ouvre et raconte en français limpide, sans jargon :
+1. **L'Histoire en 30 secondes** : qui est impliqué, combien est en jeu, qui paie la facture au final.
+2. **La Recette étape par étape (« Comment ils ont fait »)** : schéma visuel chronologique en 3 à 5 étapes simples montrant la mécanique exacte (subvention, LBO, redevances offshore, marché public, pantouflage, CJIP, fraude, etc.).
+3. **Statut officiel et faits vérifiés** : badge juridique exact et sources officielles vérifiables (jugement définitif, CJIP publiée par l'AFA/PNF, rapport du Sénat ou de la Cour des comptes, enquête ou procès en cours, ou mécanisme légal d'optimisation documenté).
+4. **Les Mécanismes à l'œuvre** : étiquettes cliquables reliées aux **50 détecteurs d'enquête** et au **traducteur anti-jargon**.
+5. **Qui gravite autour ? (Graphe anti-silos)** : mini-graphe SVG interactif montrant les liens vers d'autres noms de l'Index (cliquer sur un nœud ouvre son histoire ou lance sa fiche Open Data réelle).
+6. **Pistes d'enquête pour journalistes & policiers** : 5 à 10 questions d'audition précises, pistes de vérification légales adaptées au profil (Journaliste / Police financière / Parlementaire / Citoyen), et bouton pour approfondir via les API officielles ou le Conseil Multi-IA réel (BYOK).
+
+RÈGLES D'HONNÊTETÉ ET DE RIGUEUR JURIDIQUE (IMPÉRATIVES) :
+1. ZÉRO INVENTIONS, ZÉRO SIMULATION : chaque fiche pré-remplie dans l'Index doit reposer exclusivement sur des **faits publics réels et vérifiables** (décisions de justice publiques, CJIP publiées, rapports de la Cour des comptes, commissions d'enquête du Sénat ou de l'Assemblée nationale, registres publics). Ne jamais inventer de faux montants, de fausses condamnations ni de fausses réponses IA.
+2. DISTINCTION JURIDIQUE OBLIGATOIRE SUR CHAQUE FICHE :
+   Chaque carte et chaque fiche affiche clairement son statut exact parmi ces 5 badges factuels :
+   - `Condamnation définitive`
+   - `CJIP / Amende négociée (sans aveu de culpabilité)`
+   - `Rapport officiel (Cour des comptes / Sénat / AN)`
+   - `Mécanisme légal documenté (optimisation / rente / LBO)`
+   - `Procès ou enquête en cours (présomption d'innocence)`
+3. ÉTANCHÉITÉ FAITS / PISTES : sur toute recherche Open Data ou analyse IA, toujours séparer visuellement « Faits publics sourcés » et « Pistes d'enquête à vérifier ».
+
+
+2. RÈGLES TECHNIQUES & INTÉGRATION ALPHABETTE (STRICTES)
+--------------------------------------------------------------------------------
+1. BARRE GLOBALE UNIQUE ALPHABETTE :
+   - Intégrer impérativement :
+     `<script src="https://alphabette.fr/assets/alphabette-barre.js" defer></script>`
+   - Ne créer AUCUNE barre supérieure concurrente, AUCUN bouton jour/nuit perso, AUCUN bouton taille de police (BIG) perso, AUCUN bouton de synthèse vocale perso.
+   - Ne jamais afficher de prix, d'abonnement ni le mot « bouquet ».
+2. COULEUR D'ACCENT UNIQUE & THÈME JOUR / NUIT :
+   - Une seule couleur d'accent principale définie via `data-accent="#991B1B"` (rouge archive / carmin éditorial sobre), accompagnée uniquement de tons neutres papier/ardoise/encre.
+   - Synchronisation exclusive avec `data-ab-theme` (`"jour"` ou `"nuit"`) sur `document.documentElement` via `MutationObserver` (repli propre sur `"jour"`). Contrastes WCAG AA irréprochables dans les deux modes (y compris champs, badges, schémas et SVG).
+3. 100 % STATIQUE, ZÉRO SERVEUR, ZÉRO TRACEUR :
+   - HTML, CSS et JavaScript statiques uniquement. Zéro serveur Node/Express, zéro cookie, zéro traceur tiers.
+   - Stockage 100 % local (`localStorage`) pour les clés API (BYOK), les fiches ajoutées par l'utilisateur, le carnet d'enquête, la frise et le graphe.
+4. MOBILE-FIRST 360 PX & FRANÇAIS SIMPLE :
+   - Conçue d'abord pour un écran de 360 px de large sans aucun débordement horizontal (`overflow-x: hidden`), puis grille fluide multi-colonnes sur tablette et bureau.
+   - Toutes les cibles tactiles (cartes de noms, onglets, filtres, boutons, champs) mesurent au minimum 48 px de hauteur.
+   - Français vivant, direct, accessible au grand public et aux seniors. Tous les réglages avancés (clés API, modèles OpenRouter, test de connexion, sauvegarde JSON, effacement local) sont rangés dans un tiroir repliable (« Réglages & Clé IA »).
+
+
+3. NAVIGATION ÉPURÉE (5 ONGLETS + 1 TIROIR RÉGLAGES)
+--------------------------------------------------------------------------------
+En-tête compact sous la barre Alphabette : titre « L'Index de l'Argent Magique », sélecteur de profil d'enquêteur (`Citoyen` / `Journaliste` / `Police financière` / `Parlementaire`) et bouton d'ouverture du tiroir « Réglages & Clé IA ».
+
+5 onglets tactiles (>= 48 px) :
+1. **« Les Noms »** (VUE PAR DÉFAUT — Le Mur des Noms cliquables + recherche instantanée + filtres + création d'une nouvelle fiche sur n'importe quel nom)
+2. **« Chercher un nom (Live) »** (Interrogation en direct des API de l'État français : Entreprises + BOAMP + Analyse IA & Conseil Multi-IA pour découvrir de nouveaux noms et conseiller des enquêtes)
+3. **« 50 Mécanismes »** (Les 50 détecteurs complets expliquant toutes les façons de capter ou détourner de l'argent public, reliés aux noms de l'Index)
+4. **« Boîte à outils »** (Analyseur local de documents, Comparateur anti-lobby, Générateur CADA, Traducteur anti-jargon, Guide lanceur d'alerte loi Waserman — 100 % fonctionnels SANS clé API)
+5. **« Carnet & Graphe »** (Mes enquêtes locales, Frise 90 jours Décision publique ↔ Mouvement privé, Graphe anti-silos SVG global, Export dossier imprimable HTML/PDF)
+
+
+4. ONGLET 1 — LE MUR DES NOMS & LA BASE DE 28 HISTOIRES RÉELLES DOCUMENTÉES
+--------------------------------------------------------------------------------
+A. INTERFACE VISUELLE DU MUR DES NOMS :
+- Barre de recherche instantanée en haut : « Taper un nom, une boîte, un organisme ou une affaire... »
+- 4 filtres rapides par catégorie (avec compteur en direct) :
+  * `Tous`
+  * `Personnes`
+  * `Entreprises & Fonds`
+  * `Organismes & Systèmes`
+  * `Détournements & Affaires`
+- Filtre secondaire discret par statut officiel (`Tous`, `Condamnation`, `CJIP / Amende`, `Rapport officiel`, `Mécanisme légal`, `Enquête / Procès`).
+- **Design de chaque carte du Mur des Noms** (ultra lisible sur 360 px) :
+  * En haut : Badge de catégorie + Badge de statut officiel
+  * Au centre : **LE NOM EN GRAND** (typographie éditoriale forte)
+  * Juste dessous : **Le chiffre choc sourcé** (en couleur d'accent `#991B1B`)
+  * En bas : **1 phrase directe résumant comment ça s'est passé** + flèche « Lire toute l'histoire → »
+
+B. FICHE HISTOIRE COMPLÈTE (OUVERTE AU CLIC SUR N'IMPORTE QUEL NOM) :
+Quand l'utilisateur clique sur une carte, afficher une vue détaillée complète (avec bouton « ← Retour au Mur des Noms » toujours visible) structurée en 7 blocs limpides :
+1. **En-tête d'identité** : Nom, Catégorie, Statut officiel, Période, Chiffre clé, Résumé choc en 2 phrases.
+2. **« Comment ça a marché » — La mécanique étape par étape** : 4 étapes numérotées visuellement reliées par une ligne verticale (ex. Étape 1 : Le point de départ -> Étape 2 : Le montage ou l'influence -> Étape 3 : Où va l'argent -> Étape 4 : Ce que ça coûte à l'État / aux citoyens).
+3. **Les Faits Publics & Décisions Officielles** : dates clés, jugements, CJIP, rapports de la Cour des comptes ou du Sénat, et mention claire de la présomption d'innocence lorsque aucune condamnation définitive n'existe.
+4. **Les Mécanismes utilisés (liens vers les 50 détecteurs)** : badges cliquables renvoyant directement vers les fiches correspondantes des 50 détecteurs.
+5. **Connexions (Mini-graphe anti-silos SVG)** : affiche le nom au centre relié aux entités, personnes ou affaires connexes. Cliquer sur un nom lié ouvre sa fiche ou lance une recherche Open Data.
+6. **Conseils d'enquête (adaptés au profil actif)** :
+   - Si profil `Journaliste` : pistes de recoupement, demandes CADA à envoyer, questions d'interview contradictoire.
+   - Si profil `Police financière` : flux à retracer, qualifications juridiques à vérifier, silos à briser.
+   - Si profil `Parlementaire` : contrôles budgétaires, questions écrites, auditions utiles.
+   - Si profil `Citoyen` : traduction simple des conséquences sur les impôts et services publics.
+7. **Sources officielles vérifiables & Actions** :
+   - Liste de vrais liens cliquables (`ccomptes.fr`, `senat.fr`, `agence-francaise-anticorruption.gouv.fr`, `annuaire-entreprises.data.gouv.fr`, `hatvp.fr`, `legifrance.gouv.fr`).
+   - 3 boutons tactiles (>= 48 px) :
+     * « Vérifier en direct dans les API de l'État » (envoie le nom dans l'onglet 2)
+     * « Approfondir avec le Conseil Multi-IA (BYOK) »
+     * « Épingler dans mon Carnet & Graphe »
+
+C. BASE INITIALE INTÉGRALE DE 28 NOMS RÉELS DOCUMENTÉS (À ENCODER ENTIÈREMENT DANS `cases.js` SANS TRONCATURE) :
+Chaque fiche doit contenir : `id`, `nom`, `categorie`, `statut`, `periode`, `chiffreCle`, `accroche`, `resume30s`, `etapes[]` (4 objets `{titre, detail}`), `faitsOfficiels[]`, `mecanismesIds[]` (références vers les 50 détecteurs), `nomsLies[]`, `conseilsEnquete` (`{journaliste, police, parlementaire, citoyen}`), `questionsAudition[]` (3 questions précises), `sources[]` (`{label, url}`), `requeteApi` (terme pour interroger l'API Entreprises/BOAMP).
+
+Voici les 28 noms réels à intégrer intégralement (en restant strictement fidèle aux faits publics établis, sans aucune invention) :
+
+[CATÉGORIE 1 — PERSONNES (8 fiches)]
+1. **Vincent Bolloré** — *Procès / CJIP groupe (Togo & Afrique) + empire médias* — Expliquer la CJIP de 12 M€ signée par le groupe Bolloré en 2021 (sans reconnaissance de culpabilité), le renvoi personnel devant le tribunal correctionnel (présomption d'innocence tant qu'il n'y a pas condamnation définitive), la cession des activités logistiques africaines à MSC (5,7 Md€) et le poids du contrôle médiatique.
+2. **Jérôme Cahuzac** — *Condamnation définitive (fraude fiscale et blanchiment)* — Expliquer comment un ancien ministre du Budget a dissimulé un compte non déclaré en Suisse puis à Singapour via une société écran au Panama tout en dirigeant la lutte contre la fraude fiscale.
+3. **Patrick Balkany** — *Condamnation définitive (fraude fiscale et blanchiment aggravé)* — Expliquer les montages de sociétés offshore (Panama, Liechtenstein, Antilles néerlandaises), villas et flux dissimulés documentés par la justice française.
+4. **François Fillon** — *Condamnation définitive (détournement de fonds publics)* — Expliquer le mécanisme des emplois fictifs d'assistant parlementaire rémunérés sur les enveloppes de l'Assemblée nationale et le cumul de prestations de conseil privé.
+5. **Bernard Arnault (Galaxie LVMH / Agache)** — *Mécanisme légal documenté (holdings, fiscalité & presse)* — Expliquer le recours aux holdings familiales (dont structures belges), les régimes fiscaux favorables au patrimoine professionnel (type pacte Dutreil) et le contrôle de grands médias économiques (*Les Échos*, *Le Parisien*).
+6. **Xavier Niel (Iliad / NJJ)** — *Mécanisme légal documenté (sortie de Bourse & holdings)* — Expliquer le retrait de la cote boursière (delisting d'Iliad en 2021) réduisant les obligations de publicité financière, la formule publique « la France est un paradis fiscal » pour les grandes fortunes et les participations médias/télécoms.
+7. **Nicolas Dufourcq (Direction de BPI France)** — *Rapport officiel (Cour des comptes & Sénat)* — Expliquer la transformation de BPI France en établissement bancaire autonome par ordonnance en 2020, limitant le contrôle parlementaire, et les alertes de la Cour des comptes et du Sénat sur l'opacité des investissements dans des fonds privés.
+8. **Alexandre Benalla** — *Condamnations & enquêtes publiques (contrats privés / sphère publique)* — Expliquer la porosité entre un poste au sommet de l'État, les passeports diplomatiques, des contrats de sécurité privée conclus avec des oligarques étrangers et les enquêtes judiciaires associées.
+
+[CATÉGORIE 2 — ENTREPRISES & FONDS PRIVÉS (8 fiches)]
+9. **Airbus** — *CJIP / Amende négociée (2,08 Md€ en France — 3,6 Md€ mondial, 2020)* — Expliquer le réseau mondial d'intermédiaires commerciaux utilisé pour obtenir des contrats aéronautiques et comment la justice négociée (CJIP) a évité un procès pénal public et l'exclusion des marchés publics.
+10. **McDonald's France** — *CJIP / Amende négociée (1,245 Md€, 2022)* — Expliquer le mécanisme classique des prix de transfert et des redevances de marque versées à une filiale au Luxembourg pour faire chuter artificiellement le bénéfice imposable en France.
+11. **Google (Alphabet) France** — *CJIP / Accord fiscal (965 M€ dont 500 M€ d'amende CJIP, 2019)* — Expliquer la facturation des recettes publicitaires françaises via une filiale irlandaise (schéma dit « Double Irlandais » à l'époque) afin de minimiser l'impôt sur les sociétés en France.
+12. **Société Générale** — *CJIP / Amende négociée (250 M€ en France, 2018)* — Expliquer le versement de commissions occultes via un intermédiaire pour capter des investissements du fonds souverain libyen (LIA) et la résolution par CJIP.
+13. **UBS (Suisse / France)** — *Condamnation définitive & sanctions (démarchage illicite et blanchiment de fraude fiscale)* — Expliquer la chasse commerciale organisée auprès de contribuables français fortunés pour placer des avoirs non déclarés en Suisse hors du radar fiscal.
+14. **McKinsey France** — *Rapport officiel (Commission d'enquête du Sénat, 2022)* — Expliquer l'explosion des contrats publics de conseil facturés à l'État, la remontée de frais vers le siège américain et le fait documenté par le Sénat que la filiale française n'avait pas payé d'impôt sur les sociétés en France pendant dix ans.
+15. **Orpea (devenu Emeis)** — *Enquêtes judiciaires & rapports publics (IGAS / IGF / Sénat)* — Expliquer comment un groupe d'EHPAD financé massivement par des dotations publiques a optimisé ses marges (rationnement des moyens, montages immobiliers, cessions de murs, filiales luxembourgeoises) avant son effondrement financier.
+16. **Ardian & BlackRock (Finance de l'ombre & Finance passive)** — *Mécanisme légal documenté (Private Equity, PPP & CAC 40)* — Expliquer le double visage de la finance moderne : Ardian (géant du non-coté et des infrastructures/PPP avec ~200 Md$ d'actifs gérés) et BlackRock/Vanguard (gestionnaires d'actifs américains pesant dans le capital des grands groupes du CAC 40 comme TotalEnergies).
+
+[CATÉGORIE 3 — ORGANISMES & SYSTÈMES PUBLICS (5 fiches)]
+17. **BPI France (Banque Publique d'Investissement)** — *Rapport officiel (Cour des comptes & Sénat)* — Expliquer comment la banque censée soutenir l'industrie stratégique fonctionne comme une maison d'investissement alimentant des fonds privés et start-up sans toujours mesurer le retour industriel et fiscal, avec un contrôle parlementaire réduit depuis 2020.
+18. **Les Aides Publiques aux Entreprises (sans contrepartie)** — *Rapport officiel (Sénat 2025 / IRES / Cour des comptes)* — Expliquer la masse colossale d'aides, exonérations et niches fiscales (CIR, CICE puis baisse de cotisations, subventions) évaluées entre 150 et plus de 200 Md€/an selon les périmètres, versées sans condition stricte de maintien d'emplois ni de non-versement de dividendes.
+19. **Le Parquet National Financier — La Justice Négociée (CJIP / CRPC)** — *Rapport officiel & débats juridiques* — Expliquer comment les conventions judiciaires d'intérêt public encaissent des milliards d'amendes mais évitent les procès publics, protègent le casier judiciaire des grandes entreprises et réduisent la transparence sur les responsabilités individuelles.
+20. **Le Pantouflage Bercy ↔ Finance & la HATVP** — *Rapport officiel (Sénat / Cour des comptes / HATVP)* — Expliquer les allers-retours de hauts fonctionnaires entre le Trésor ou les cabinets ministériels et les banques d'affaires ou fonds privés, et les limites des contrôles et réserves posées par la HATVP.
+21. **Les Concessions d'Autoroutes Privatisées** — *Rapport officiel (IGF / Sénat / Autorité de la concurrence)* — Expliquer comment la privatisation de 2006 et les prolongations de concessions ont généré des taux de rentabilité jugés très élevés et des dizaines de milliards de dividendes pour les groupes concessionnaires.
+
+[CATÉGORIE 4 — DÉTOURNEMENTS & GRANDES AFFAIRES (7 fiches)]
+22. **Affaire « CumEx / CumCum » (Arbitrage de dividendes)** — *Enquêtes PNF & perquisitions bancaires (présomption d'innocence)* — Expliquer comment des banques et investisseurs ont temporairement transféré des actions autour du jour de versement des dividendes pour échapper à la retenue à la source fiscale en France (plusieurs milliards d'euros de pertes fiscales estimées).
+23. **Affaire du Fonds Marianne** — *Rapport officiel (Commission d'enquête du Sénat 2023) & enquête judiciaire* — Expliquer comment une enveloppe de 2,5 millions d'euros d'argent public destinée à promouvoir les valeurs républicaines a été attribuée dans l'opacité avec des dérives majeures de gestion et de contrôle.
+24. **Scandale du Crédit Lyonnais** — *Affaire historique jugée & rapports parlementaires* — Expliquer comment une banque publique dans les années 1980-1990 a financé à perte de grands rachats privés et opérations immobilières, laissant une facture finale de plus de 14 milliards d'euros au contribuable via le CDR.
+25. **Fraudes massives à MaPrimeRénov' et au CPF** — *Rapports Tracfin & Cour des comptes* — Expliquer comment des réseaux organisés ont exploité des guichets d'aides publiques dématérialisés et insuffisamment contrôlés (sociétés éphémères, faux travaux, fausses formations) pour détourner des centaines de millions d'euros.
+26. **Les « Fonds Secondaires / Voiture-Balai » du Private Equity** — *Mécanisme financier documenté (crise de la dette privée)* — Expliquer comment des fonds ayant acheté des entreprises trop cher à crédit (LBO) pendant la période d'argent facile des banques centrales (QE) se retrouvent avec des actifs invendables et cherchent des financements publics ou des fonds de continuation pour sortir sans pertes.
+27. **Affaire des Cabinets de Conseil dans les Ministères** — *Rapport officiel (Commission d'enquête du Sénat 2022)* — Expliquer comment l'État a dépensé plus d'un milliard d'euros par an en consultants privés (stratégie, gestion de crise, réformes) parfois sans transfert de compétences et avec des risques de conflits d'intérêts.
+28. **Affaire des Hôpitaux & Cliniques en « Sale & Leaseback » / LBO** — *Rapports parlementaires & enquêtes économiques* — Expliquer comment certains fonds rachètent des établissements de santé ou d'accueil financés par la Sécurité sociale, vendent les murs pour encaisser du cash immédiat et alourdissent les loyers supportés par la structure.
+
+D. BOUTON « + AJOUTER UN NOM À MON INDEX LOCAL » :
+Permettre à l'utilisateur (journaliste, policier ou citoyen) de créer sa propre fiche d'histoire locale (stockée dans `localStorage`, clairement badgée `Fiche locale personnelle`) qui apparaît ensuite directement dans le Mur des Noms aux côtés des 28 fiches documentées.
+
+
+5. ONGLET 2 — CHERCHER N'IMPORTE QUEL NOM EN DIRECT (OPEN DATA + CONSEIL MULTI-IA)
+--------------------------------------------------------------------------------
+Permettre de taper **n'importe quel nom** (entreprise, holding, dirigeant, fonds, collectivité, mot-clé de marché) pour investiguer au-delà des 28 fiches pré-chargées :
+
+A. VRAIES API PUBLIQUES FRANÇAISES (FETCH DIRECT NAVIGATEUR) :
+1. **API Recherche d'Entreprises (DINUM)** :
+   `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(query)}&per_page=8`
+   - Afficher : nom complet, SIREN, date de création, siège, tranche d'effectif (code INSEE traduit en texte clair), dirigeants (avec bouton « Remonter la cascade » sur chaque holding personne morale dirigeante !), chiffres financiers disponibles (CA, résultat net, ratio de marge), compléments (ESS, public, nb d'établissements).
+   - Signaux factuels automatiques : indiquer clairement si la direction est assurée par une holding, ou si les comptes ne figurent pas dans l'API (confidentialité légale ou non-dépôt à vérifier).
+2. **API BOAMP — Marchés publics (DILA / OpenDataSoft)** :
+   `https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?where=search(objet,%22${safeQuery}%22)%20OR%20search(nomacheteur,%22${safeQuery}%22)&limit=10&order_by=dateparution%20desc`
+   - Afficher : date, acheteur public, objet, nature, lien officiel direct vers `boamp.fr`.
+3. **Passerelles directes en 1 clic** vers Annuaire des Entreprises, INPI/RNE, HATVP (déclarations + répertoire des lobbys), Légifrance/JORF, Cour des comptes, Sénat, Assemblée nationale, AFA (liste des CJIP), OpenSanctions.
+
+B. MOTEUR D'ENQUÊTE & CONSEIL MULTI-IA RÉEL (BYOK — OPENROUTER / MISTRAL / GEMINI) :
+Dans le tiroir « Réglages & Clé IA », l'utilisateur saisit sa propre clé stockée uniquement dans `localStorage` :
+- **OpenRouter** (recommandé pour le Conseil Multi-IA : 1 à 4 modèles réels appelés en parallèle via `Promise.allSettled()`, ex. `mistralai/mistral-small-3.1-24b-instruct`, `anthropic/claude-3.5-haiku`, `google/gemini-2.5-flash`, `openai/gpt-4o-mini`, avec champ libre éditable).
+- **Mistral AI direct** ou **Google Gemini direct**.
+- Bouton « Tester la connexion » honnête (affiche code HTTP réel et latence).
+
+Quand l'utilisateur lance **« Générer des pistes d'enquête sur ce nom »** (en injectant les données réelles Open Data + un texte éventuel + les détecteurs choisis parmi les 50 + le profil d'enquêteur actif) :
+- Chaque modèle appelé renvoie sa vraie réponse dans une carte dédiée (modèle exact, angle d'analyse : *Audit financier*, *Droit public & marchés*, *Investigation journaliste*, *Vulgarisation citoyenne*, temps de réponse).
+- **ZÉRO SIMULATION** : si un modèle échoue ou si aucune clé n'est configurée, afficher l'erreur réelle honnêtement sans jamais rien inventer.
+- Plan imposé à l'IA :
+  1. **Faits présents dans les données officielles fournies** (sans rien inventer)
+  2. **Comment l'argent peut circuler / Signaux faibles à vérifier** (avec présomption d'innocence)
+  3. **10 questions précises d'audition / interview contradictoire**
+  4. **Feuille de route concrète** (Journaliste / Police financière / Parlementaire / Citoyen)
+  5. **Résumé en 5 points pour le grand public**
+- Bouton « Transformer cette enquête en Fiche Locale dans le Mur des Noms ».
+
+
+6. ONGLET 3 — LES 50 MÉCANISMES & DÉTECTEURS COMPLETS (LIÉS AUX NOMS)
+--------------------------------------------------------------------------------
+Encoder dans `detectors.js` l'INTÉGRALITÉ des **50 détecteurs** sans en omettre aucun, filtrables par recherche et par 5 axes, avec pour chaque détecteur : `id` (1 à 50), `axe`, `titre`, `resumeSimple`, `signauxFaibles` (3 points), `sourcesOfficielles`, `questionsCles` (2 questions), `promptSpecialise`, ET **liste cliquable des Noms de l'Index qui illustrent ce mécanisme** !
+
+LISTE INTÉGRALE DES 50 MÉCANISMES À ENCODER :
+- **Axe 1 — Argent public, BPI & Marchés publics (1 à 10)** :
+  1. Radar BPI / FEI vers fonds privés
+  2. Alerte fonds secondaires / « voiture-balai » publique
+  3. Score de retour fiscal des aides publiques sans conditionnalité
+  4. Détecteur de marchés publics « sur-mesure » (BOAMP / DECP)
+  5. Suivi des « licornes » subventionnées et fuite de brevets
+  6. Audit des Partenariats Public-Privé (PPP) et concessions d'infrastructures
+  7. Traqueur de niches fiscales concentrées sur le 1 %
+  8. Contrôle aides publiques d'urgence vs dividendes et rachats d'actions
+  9. Détecteur de fractionnement de commandes sous les seuils légaux
+  10. Registre des alertes enterrées (Cour des comptes & Sénat)
+- **Axe 2 — Anti-silos, Conflits d'intérêts & Pantouflage (11 à 20)** :
+  11. Graphe anti-silos (personnes × sociétés × mandats)
+  12. Radar du pantouflage (Bercy vers fonds privés et banques d'affaires)
+  13. Vérificateur des réserves HATVP
+  14. Détecteur de liens familiaux et capitalistiques croisés
+  15. Cartographie des doubles casquettes, cabinets de conseil et « ménages »
+  16. Détecteur d'amendements copiés-collés de lobbys
+  17. Radar diplomatie d'affaires, concessions étrangères et sanctions
+  18. Suivi des fondations, think tanks et mécénats d'influence défiscalisés
+  19. Détecteur de « culbutes » sur cessions d'actifs stratégiques
+  20. Frise « Décision publique ↔ Mouvement privé » (fenêtre 90 jours)
+- **Axe 3 — Finance de l'ombre, LBO & Souveraineté (21 à 30)** :
+  21. Traducteur anti-jargon financier
+  22. Alerte « LBO prédateur » (dette vs dividendes vs emploi)
+  23. Thermomètre de la dette privée illiquide (> 6 ans / fonds de continuation)
+  24. Radiographie de l'actionnariat réel CAC 40 / SBF 120 (finance passive)
+  25. Détecteur de cascades de holdings et bénéficiaires effectifs (RBE)
+  26. Alerte prix de transfert et redevances de marque offshore
+  27. Suivi des sorties de Bourse (delisting vers le non-coté opaque)
+  28. Indice de souveraineté industrielle (défense, énergie, santé)
+  29. Détecteur de « sale & leaseback » immobilier abusif (usines, EHPAD, cliniques)
+  30. Observatoire des frais de gestion sans risque des gérants de fonds
+- **Axe 4 — Justice économique, Médias & Protection des sources (31 à 40)** :
+  31. Observatoire des CJIP et plaider-coupable (PNF) vs chiffre d'affaires
+  32. Chronomètre des enquêtes préliminaires financières enlisées
+  33. Carte de propriété des médias et conflits d'intérêts éditoriaux
+  34. Détecteur de « trous noirs médiatiques » (presse étrangère vs France)
+  35. Veille des procédures-bâillons (SLAPP) contre journalistes et syndicalistes
+  36. Boussole légale des lanceurs d'alerte (loi Waserman, 100 % local)
+  37. Générateur de demandes CADA (accès aux documents administratifs cachés)
+  38. Croisement sanctions internationales (DOJ, SFO, Banque mondiale) et marchés français
+  39. Détecteur de comptes annuels cachés ou déposés en retard
+  40. Carnet d'enquête 100 % local sans aucun serveur
+- **Axe 5 — Moteur d'aide à l'enquête & Transparence (41 à 50)** :
+  41. Moteur de pistes d'enquête priorisées (combinaison de signaux faibles)
+  42. Générateur de 10 questions d'audition / interview contradictoire
+  43. Feuille de route adaptée au rôle (Journaliste / Police / Parlementaire / Citoyen)
+  44. Séparation stricte « Faits publics sourcés / Pistes à vérifier »
+  45. Analyseur local de rapports, conventions et bilans collés ou importés
+  46. Comparateur de similitudes textuelles (amendement vs note de lobby)
+  47. Conseil multi-IA réel via OpenRouter (zéro simulation)
+  48. Export propre et horodaté de Dossier de rédaction / saisine (HTML imprimable)
+  49. Mode « Grand Public » (histoire résumée en 5 points sans jargon)
+  50. Journal de transparence des sources et rappel déontologique permanent
+
+Chaque détecteur dispose des boutons « Appliquer à une enquête IA » et « Ajouter la check-list au Carnet ».
+
+
+7. ONGLET 4 — BOÎTE À OUTILS 100 % LOCALE (FONCTIONNELLE SANS CLÉ API)
+--------------------------------------------------------------------------------
+1. **Analyseur local de documents** : coller un texte ou importer un fichier (`.txt`, `.csv`, `.json`, `.md`) -> extrait automatiquement en JS pur tous les montants (€, M€, Md€), les SIREN/SIRET cliquables (lançant l'API Entreprises), les juridictions offshore/sensibles (Luxembourg, Delaware, Irlande, Pays-Bas, Panama, Suisse, Monaco, Singapour, Caïmans, Jersey, Émirats...) et les mots-clés de montages financiers.
+2. **Comparateur anti-lobby** : deux zones de texte (« Texte public » vs « Document lobby/privé »), calcul réel par n-grammes de 4 mots, taux de recouvrement (%) et surlignage visuel des passages identiques.
+3. **Générateur de lettre CADA** : formulaire simple générant un courrier conforme aux articles L.300-1, L.311-1 et L.311-6 du CRPA, prêt à copier ou imprimer.
+4. **Traducteur anti-jargon (20 fiches minimum)** : `LBO`, `Private Equity`, `Fonds secondaire`, `Assouplissement quantitatif`, `Finance passive`, `BPI / FEI`, `CJIP`, `CRPC`, `HATVP`, `RBE`, `Prix de transfert`, `Sale & Leaseback`, `Delisting`, `SLAPP`, `Carried Interest`, `Effet de levier`, `PPP`, `Pantouflage`, `Loi Waserman`, `Demande CADA` (chacune avec « En 1 phrase », « Exemple concret », « Pourquoi c'est surveillé »).
+5. **Boussole légale lanceurs d'alerte (loi Waserman)** : rappel pédagogique des 4 conditions légales, hygiène numérique (nettoyage métadonnées, jamais depuis un ordinateur professionnel) et liens officiels (Défenseur des droits, Maison des Lanceurs d'Alerte, PNF).
+
+
+8. ONGLET 5 — CARNET D'ENQUÊTE LOCAL, FRISE 90 JOURS & GRAPHE ANTI-SILOS
+--------------------------------------------------------------------------------
+Stocké exclusivement dans `localStorage`, avec gestion multi-dossiers :
+1. **Faits publics sourcés** (avec source obligatoire et badge de provenance) et **Pistes à vérifier** (statuts : À vérifier / En cours / Vérifié / Écarté).
+2. **Frise chronologique « Décision publique ↔ Mouvement privé »** : tri automatique et détection visuelle factuelle automatique dès qu'une décision publique et un mouvement privé sont espacés de moins de 90 jours (« Écart : X jours — coïncidence chronologique à documenter »).
+3. **Graphe anti-silos SVG interactif natif** :
+   - Vue globale pré-alimentable depuis n'importe quelle fiche du Mur des Noms + ajout manuel d'entités (`Personne`, `Entreprise / Fonds`, `Organisme public`, `Média`, `Affaire`) et de liens qualifiés (`Dirigeant`, `Actionnaire`, `Marché public`, `Subvention`, `Pantouflage`, `Média`, `CJIP / Affaire`).
+   - Rendu SVG propre, responsive dès 360 px, tap/clic sur un nœud pour éclairer toutes ses connexions directes et indirectes.
+4. **Export Dossier Complet (HTML autonome imprimable en PDF)** : rassemble proprement la ou les fiches histoires, faits sourcés, pistes, frise, relations, questions d'audition et mentions déontologiques, avec échappement XSS strict.
+5. **Sauvegarde / Restauration JSON + Effacement total** dans le tiroir Réglages.
+
+
+9. EXIGENCES DE QUALITÉ FINALE
+--------------------------------------------------------------------------------
+- Code propre, modulaire, zéro erreur console, zéro `// TODO`, zéro fonction vide, zéro XSS (`innerHTML` toujours échappé).
+- Aucune troncature : les **28 histoires nommées**, les **50 détecteurs** et les **20 fiches de glossaire** doivent tous être complets et exploitables dès le chargement initial.
+- Vérification visuelle mentale stricte sur **360 px** en mode `data-ab-theme="jour"` et `data-ab-theme="nuit"` : zéro débordement horizontal, boutons >= 48 px, cartes de noms nettes, contrastes impeccables, tiroir Réglages fonctionnel.

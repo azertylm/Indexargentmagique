@@ -1,0 +1,8 @@
+{
+  "name": "L'Index de l'Argent Magique",
+  "description": "Application web statique d'investigation et de transparence sur l'argent public et les grands mécanismes financiers en France : 28 dossiers sourcés, 50 détecteurs, API publiques françaises et boîte à outils locale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
